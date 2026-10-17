@@ -2,6 +2,17 @@
   box-sizing: border-box;
 }
 
+:root {
+  --azul-fondo: #e3f2fd;
+  --azul-suave: #bbdefb;
+  --azul-cajon: #ffffff;
+  --azul-borde: #90caf9;
+  --azul-texto: #0d47a1;
+  --rosa-hk: #f8bbd0;
+  --rosa-oscuro: #f48fb1;
+  --fondo-body: linear-gradient(135deg, #e3f2fd 0%, #fff9fb 100%);
+}
+
 body {
   margin: 0;
   min-height: 100svh;
@@ -9,18 +20,128 @@ body {
   place-items: center;
   padding: 32px 20px;
   overflow-x: hidden;
-  font-family: Arial, sans-serif;
-  color: #76465d;
-  background:
-    radial-gradient(circle at 20% 20%, #ffe4ed 0, transparent 38%),
-    linear-gradient(135deg, #efabc0, #f7c8d7);
+  font-family: "Comic Sans MS", "Chalkboard SE", Arial, sans-serif;
+  color: var(--azul-texto);
+  background: var(--fondo-body);
 }
 
 .scene {
   width: min(100%, 420px);
   text-align: center;
+  position: relative;
 }
 
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Intro Hello Kitty ---------- */
+.intro {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  animation: entrada 1s ease;
+}
+
+.hk-face {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 16px;
+}
+
+.oreja {
+  position: absolute;
+  top: -26px;
+  width: 44px;
+  height: 46px;
+  background: #fffafc;
+  border: 3px solid var(--azul-borde);
+  border-bottom: none;
+  border-radius: 40% 40% 0 0;
+}
+
+.oreja.left { left: 0; transform: rotate(-12deg); }
+.oreja.right { right: 0; transform: rotate(12deg); }
+
+.carita {
+  position: absolute;
+  inset: 22px;
+  background: #fffafc;
+  border: 3px solid var(--azul-borde);
+  border-radius: 50%;
+}
+
+.lazo {
+  position: absolute;
+  top: -18px;
+  right: -10px;
+  z-index: 2;
+  font-size: 34px;
+  transform: rotate(16deg);
+  color: var(--rosa-oscuro);
+}
+
+.bigotes {
+  position: absolute;
+  top: 44px;
+  width: 26px;
+  height: 24px;
+  border-top: 2px solid var(--azul-borde);
+  border-bottom: 2px solid var(--azul-borde);
+}
+
+.bigotes.left { left: -20px; transform: rotate(-8deg); }
+.bigotes.right { right: -20px; transform: rotate(8deg); }
+
+.nariz {
+  position: absolute;
+  top: 56px;
+  left: 54px;
+  width: 12px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rosa-oscuro);
+}
+
+.intro h1 {
+  font-size: 32px;
+  letter-spacing: 3px;
+  margin: 0 0 8px;
+  color: var(--azul-texto);
+}
+
+.intro p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+#entrar {
+  padding: 14px 30px;
+  font-size: 18px;
+  font-family: inherit;
+  border: 2px solid var(--azul-borde);
+  border-radius: 50px;
+  background: var(--azul-suave);
+  color: var(--azul-texto);
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 10px #b28caa50;
+  transition: transform .15s, background .2s;
+}
+
+#entrar:hover {
+  transform: translateY(-2px);
+  background: var(--azul-borde);
+  color: white;
+}
+
+#entrar:active {
+  transform: translateY(0);
+}
+
+/* ---------- Cuerpo del diario ---------- */
 .heading {
   display: inline-block;
   margin: 0 0 8px;
@@ -49,45 +170,93 @@ body {
 }
 
 .confesion {
-  padding: 16px 20px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #fff8fc, #e8c5d7);
-  border: 1px solid #fff1f6;
+  padding: 18px 22px;
+  border-radius: 24px;
+  background: var(--azul-cajon);
+  border: 2px solid var(--azul-borde);
   box-shadow:
-    6px 8px 16px #a45d7940,
+    8px 10px 20px #90caf940,
     inset 3px 3px 8px #ffffff,
-    inset -3px -3px 8px #c69bb350;
+    inset -3px -3px 8px #b3e0f250;
   text-align: left;
-  animation: aparecer 0.5s ease;
+  position: relative;
+  animation: aparecer 0.6s ease;
+  overflow: hidden;
+}
+
+.confesion::before {
+  content: "🐱";
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 20px;
+  opacity: 0.4;
 }
 
 .meta {
   font-size: 11px;
   opacity: 0.65;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   letter-spacing: 0.5px;
+  color: var(--azul-texto);
 }
 
 .texto {
   margin: 0;
   font-size: 15px;
-  line-height: 1.55;
-  color: #5a3a4b;
+  line-height: 1.6;
+  color: #1a237e;
 }
 
 .pie {
   margin: 0;
   font-size: 12px;
   opacity: 0.7;
+  font-weight: bold;
+}
+
+/* ---------- Música ---------- */
+.musica {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.btn-musica {
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: var(--azul-borde);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px #90caf966;
+  transition: transform .15s, background .2s;
+  display: grid;
+  place-items: center;
+}
+
+.btn-musica:hover {
+  background: #64b5f6;
+  transform: translateY(-2px);
+}
+
+.btn-musica.pausada {
+  background: #e0e0e0;
+  color: #9e9e9e;
+}
+
+.btn-musica.pausada:hover {
+  background: #bdbdbd;
 }
 
 @keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes entrada {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
 }

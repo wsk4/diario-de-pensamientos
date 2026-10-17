@@ -3,24 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mis pensamientos</title>
+  <title>Para ti 🐱💙</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="scene">
-    <h1 class="heading">Mis pensamientos 🩶</h1>
+  <div id="intro" class="intro">
+    <div class="hk-face" aria-hidden="true">
+      <div class="oreja left"></div>
+      <div class="oreja right"></div>
+      <div class="carita"></div>
+      <div class="lazo">🎀</div>
+      <div class="bigotes left"></div>
+      <div class="bigotes right"></div>
+      <div class="nariz"></div>
+    </div>
+    <h1 id="titulo-intro">Para ti</h1>
+    <p id="frase-intro">Un espacio con todo lo que siento por ti 💙</p>
+    <button id="entrar">Entrar ♡</button>
+  </div>
 
-    <p class="subtitulo">
-      Un registro de lo que voy sintiendo. Se actualiza cada vez que escribo algo nuevo.
-    </p>
+  <main id="contenido" class="scene hidden">
+    <div class="musica">
+      <button id="btn-musica" class="btn-musica" aria-label="Pausar o reproducir música de fondo" title="Música de fondo">♪</button>
+    </div>
+
+    <h1 class="heading">Mis pensamientos para ti 🐱💙</h1>
+    <p class="subtitulo">Escribo lo que siento cada día, hasta que me pidas ser tu pololo ♡</p>
 
     <section id="confesiones" class="cajones" aria-label="Diario de pensamientos">
       <!-- Los cajones se generan solos desde confesiones.js -->
     </section>
 
-    <p class="pie">Abierto a quien quiera leerlo ♡</p>
+    <p class="pie">Siempre para ti ♡</p>
   </main>
 
+  <audio id="audio-fondo" src="audio/cant_help_falling_in_love.mp3" loop preload="auto"></audio>
   <script src="confesiones.js"></script>
   <script src="app.js"></script>
 </body>
