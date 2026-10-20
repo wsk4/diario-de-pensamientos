@@ -58,14 +58,33 @@ btnEntrar.addEventListener("click", () => {
   confesiones.forEach(function (entrada) {
     const caja = document.createElement("article");
     caja.className = "confesion";
+    caja.tabIndex = 0;
+    caja.setAttribute("role", "button");
+    caja.setAttribute("aria-expanded", "false");
+    caja.title = "Toca para abrir o cerrar";
     caja.innerHTML =
       '<div class="meta">' +
       entrada.fecha +
       (entrada.hora ? " · " + entrada.hora : "") +
-      "</div>" +
-      '<p class="texto">' +
+      '</div>' +
+      '<div class="pista">Toca para leer ♡</div>' +
+      '<div class="texto">' +
       entrada.texto +
-      "</p>";
+      "</div>";
+
+    const alternar = function () {
+      const abierta = caja.classList.toggle("abierta");
+      caja.setAttribute("aria-expanded", abierta ? "true" : "false");
+    };
+
+    caja.addEventListener("click", alternar);
+    caja.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        alternar();
+      }
+    });
+
     contenedor.appendChild(caja);
   });
 })();
