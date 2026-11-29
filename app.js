@@ -75,6 +75,10 @@ btnEntrar.addEventListener("click", () => {
     const alternar = function () {
       const abierta = caja.classList.toggle("abierta");
       caja.setAttribute("aria-expanded", abierta ? "true" : "false");
+      if (abierta) {
+        // Centrar la carta abierta para lectura cómoda (incluye iPhone).
+        caja.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
     };
 
     caja.addEventListener("click", alternar);
